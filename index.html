@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DuliCube Floating Moon Lamp - Magnetic LED Desk Light</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.6s ease-in',
+                        'pulse-custom': 'pulseCustom 2s infinite',
+                        'float': 'float 3s ease-in-out infinite',
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                        'slide-up': 'slideUp 0.5s ease-out',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        pulseCustom: {
+                            '0%': { boxShadow: '0 0 0 0 rgba(59, 130, 246, 0.7)' },
+                            '70%': { boxShadow: '0 0 0 10px rgba(59, 130, 246, 0)' },
+                            '100%': { boxShadow: '0 0 0 0 rgba(59, 130, 246, 0)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        glow: {
+                            '0%': { boxShadow: '0 0 20px rgba(59, 130, 246, 0.3)' },
+                            '100%': { boxShadow: '0 0 30px rgba(59, 130, 246, 0.6)' },
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    },
+                    boxShadow: {
+                        'glow': '0 0 20px rgba(59, 130, 246, 0.4)',
+                        'glow-lg': '0 0 40px rgba(59, 130, 246, 0.6)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-inter bg-gray-50 min-h-screen py-4 sm:py-8">
+    <div class="relative max-w-7xl mx-auto px-3 sm:px-4 py-6 sm:py-12">
+        <div class="bg-white border border-gray-200 rounded-xl sm:rounded-2xl shadow-xl overflow-hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-16 p-4 sm:p-6 lg:p-10">
+                
+                <!-- Image Section -->
+                <div class="space-y-4 sm:space-y-6">
+                    <!-- Main Image -->
+                    <div class="relative rounded-lg sm:rounded-xl overflow-hidden shadow-inner">
+                        <img id="mainImage" 
+                             src="images/1.jpg" 
+                             alt="DuliCube Floating Moon Lamp" 
+                             class="w-full h-[300px] sm:h-[400px] lg:h-[500px] object-cover transition-all duration-500 hover:scale-105">
+                        <div class="absolute top-2 right-2 sm:top-4 sm:right-4 bg-white/90 backdrop-blur-sm px-2 py-1 sm:px-3 sm:py-1 rounded-full text-xs sm:text-sm font-medium text-gray-700">
+                            <i class="fas fa-search-plus mr-1"></i>
+                            <span class="hidden sm:inline">Click to zoom</span>
+                            <span class="sm:hidden">Zoom</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Enhanced Thumbnail Gallery -->
+                    <div class="space-y-2 sm:space-y-3">
+                        <h4 class="text-xs sm:text-sm font-semibold text-gray-700 uppercase tracking-wide">Product Views</h4>
+                        <div class="grid grid-cols-5 gap-2 sm:gap-3">
+                            <img onclick="changeImage(this.src)" 
+                                 src="images/1.jpg" 
+                                 alt="View 1" 
+                                 class="w-full h-16 sm:h-20 object-cover rounded-lg cursor-pointer border-2 border-blue-500 hover:border-blue-600 transition-all duration-300 shadow-md hover:shadow-lg transform hover:scale-105">
+                            <img onclick="changeImage(this.src)" 
+                                 src="images/2.jpg" 
+                                 alt="View 2" 
+                                 class="w-full h-16 sm:h-20 object-cover rounded-lg cursor-pointer border-2 border-gray-200 hover:border-blue-500 transition-all duration-300 shadow-md hover:shadow-lg transform hover:scale-105">
+                            <img onclick="changeImage(this.src)" 
+                                 src="images/3.jpg" 
+                                 alt="View 3" 
+                                 class="w-full h-16 sm:h-20 object-cover rounded-lg cursor-pointer border-2 border-gray-200 hover:border-blue-500 transition-all duration-300 shadow-md hover:shadow-lg transform hover:scale-105">
+                            <img onclick="changeImage(this.src)" 
+                                 src="images/4.jpg" 
+                                 alt="View 4" 
+                                 class="w-full h-16 sm:h-20 object-cover rounded-lg cursor-pointer border-2 border-gray-200 hover:border-blue-500 transition-all duration-300 shadow-md hover:shadow-lg transform hover:scale-105">
+                            <img onclick="changeImage(this.src)" 
+                                 src="images/5.jpg" 
+                                 alt="View 5" 
+                                 class="w-full h-16 sm:h-20 object-cover rounded-lg cursor-pointer border-2 border-gray-200 hover:border-blue-500 transition-all duration-300 shadow-md hover:shadow-lg transform hover:scale-105">
+                        </div>
+                        
+                        <!-- Second Row of Thumbnails -->
+                        <div class="grid grid-cols-4 gap-2 sm:gap-3">
+                            <img onclick="changeImage(this.src)" 
+                                 src="images/6.jpg" 
+                                 alt="View 6" 
+                                 class="w-full h-16 sm:h-20 object-cover rounded-lg cursor-pointer border-2 border-gray-200 hover:border-blue-500 transition-all duration-300 shadow-md hover:shadow-lg transform hover:scale-105">
+                            <img onclick="changeImage(this.src)" 
+                                 src="images/7.jpg" 
+                                 alt="View 7" 
+                                 class="w-full h-16 sm:h-20 object-cover rounded-lg cursor-pointer border-2 border-gray-200 hover:border-blue-500 transition-all duration-300 shadow-md hover:shadow-lg transform hover:scale-105">
+                            <img onclick="changeImage(this.src)" 
+                                 src="images/8.jpg" 
+                                 alt="View 8" 
+                                 class="w-full h-16 sm:h-20 object-cover rounded-lg cursor-pointer border-2 border-gray-200 hover:border-blue-500 transition-all duration-300 shadow-md hover:shadow-lg transform hover:scale-105">
+                            <img onclick="changeImage(this.src)" 
+                                 src="images/9.jpg" 
+                                 alt="View 9" 
+                                 class="w-full h-16 sm:h-20 object-cover rounded-lg cursor-pointer border-2 border-gray-200 hover:border-blue-500 transition-all duration-300 shadow-md hover:shadow-lg transform hover:scale-105">
+                        </div>
+                    </div>
+                    
+                    <!-- Key Features -->
+                    <div class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm">
+                        <h3 class="text-xl font-bold text-gray-900 mb-4 flex items-center">
+                            <i class="fas fa-star text-yellow-500 mr-3"></i>
+                            Key Features
+                        </h3>
+                        <div class="space-y-3">
+                            <div class="flex items-center p-3 bg-gray-50 rounded-lg">
+                                <i class="fas fa-magic text-blue-600 mr-3"></i>
+                                <span class="text-gray-900 font-medium">Magnetic Levitation Technology</span>
+                            </div>
+                            
+                            <div class="flex items-center p-3 bg-gray-50 rounded-lg">
+                                <i class="fas fa-charging-station text-green-600 mr-3"></i>
+                                <span class="text-gray-900 font-medium">10W Wireless Phone Charging</span>
+                            </div>
+                            
+                            <div class="flex items-center p-3 bg-gray-50 rounded-lg">
+                                <i class="fas fa-shield-alt text-purple-600 mr-3"></i>
+                                <span class="text-gray-900 font-medium">Anti-Drop Safety Protection</span>
+                            </div>
+                            
+                            <div class="flex items-center p-3 bg-gray-50 rounded-lg">
+                                <i class="fas fa-lightbulb text-yellow-600 mr-3"></i>
+                                <span class="text-gray-900 font-medium">2700K Relaxing Light</span>
+                            </div>
+                            
+                            <div class="flex items-center p-3 bg-gray-50 rounded-lg">
+                                <i class="fas fa-gift text-red-600 mr-3"></i>
+                                <span class="text-gray-900 font-medium">Perfect Gift</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product Info Section -->
+                <div class="flex flex-col justify-between space-y-6 sm:space-y-8">
+                    <div class="space-y-6 sm:space-y-8">
+                        <!-- Product Title -->
+                        <div class="border-b border-gray-200 pb-4 sm:pb-6">
+                            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-3 sm:mb-4 leading-tight">
+                                DuliCube Floating Moon Lamp
+                            </h1>
+                            <p class="text-lg sm:text-xl text-gray-600 leading-relaxed">Magnetic LED Desk Light Bulb with LED Levitating Ball & Wireless Phone Charger</p>
+                        </div>
+                        
+                        <!-- Price Section -->
+                        <div class="bg-gradient-to-r from-green-50 to-blue-50 p-4 sm:p-6 rounded-xl border border-green-200">
+                            <div class="flex flex-col sm:flex-row sm:items-center space-y-2 sm:space-y-0 sm:space-x-6 mb-3">
+                                <span class="text-4xl sm:text-5xl font-bold text-gray-900">$9.99</span>
+                                <span class="text-xl sm:text-2xl text-gray-500 line-through">$24.99</span>
+                                <span class="bg-gradient-to-r from-green-500 to-green-600 text-white px-3 py-1 sm:px-4 sm:py-2 rounded-full text-sm sm:text-lg font-bold shadow-lg w-fit">60% OFF</span>
+                            </div>
+                            <div class="flex items-center space-x-4">
+                                <p class="text-green-700 font-bold text-base sm:text-lg flex items-center">
+                                    <i class="fas fa-check-circle mr-2"></i>
+                                    In Stock - Ready to Ship!
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Product Description -->
+                        <div class="bg-gray-50 p-4 sm:p-6 rounded-xl">
+                            <h3 class="text-lg font-semibold text-gray-900 mb-3">Product Description</h3>
+                            <p class="text-gray-700 text-base sm:text-lg leading-relaxed">
+                                Top magnetic floating LED moon lamp with edge-cutting levitation technology. Features 3D printed floating "Moon" without any support or contact, wireless phone charging, and creates unique visual effects for your guests. Perfect for home office decor and unique gifts.
+                            </p>
+                        </div>
+                        
+                        <!-- Product Specifications -->
+                        <div class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm">
+                            <h3 class="text-xl font-bold text-gray-900 mb-4 flex items-center">
+                                <i class="fas fa-cogs text-blue-600 mr-3"></i>
+                                Technical Specifications
+                            </h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div class="space-y-3">
+                                    <div class="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                                        <span class="text-gray-600 font-medium">Finish type:</span>
+                                        <span class="font-bold text-gray-900">Polished</span>
+                                    </div>
+                                    <div class="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                                        <span class="text-gray-600 font-medium">Base material:</span>
+                                        <span class="font-bold text-gray-900">Chrome</span>
+                                    </div>
+                                    <div class="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                                        <span class="text-gray-600 font-medium">Bulb base:</span>
+                                        <span class="font-bold text-gray-900">Flanged</span>
+                                    </div>
+                                </div>
+                                <div class="space-y-3">
+                                    <div class="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                                        <span class="text-gray-600 font-medium">Dimensions:</span>
+                                        <span class="font-bold text-gray-900">14D x 20W x 36.5H cm</span>
+                                    </div>
+                                    <div class="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                                        <span class="text-gray-600 font-medium">Weight:</span>
+                                        <span class="font-bold text-gray-900">1.04 kg</span>
+                                    </div>
+                                    <div class="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                                        <span class="text-gray-600 font-medium">Light temp:</span>
+                                        <span class="font-bold text-gray-900">2700K</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    
+                    <!-- Enhanced Action Buttons -->
+                    <div class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm space-y-6">
+                        <div class="text-center">
+                            <h3 class="text-lg font-bold text-gray-900 mb-2">Ready to Order?</h3>
+                            <p class="text-gray-600">Fast shipping • 30-day returns • Satisfaction guaranteed</p>
+                        </div>
+                        
+                        <button onclick="handlePurchase()" class="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-bold py-4 px-8 rounded-xl text-lg transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-[1.02] relative overflow-hidden group">
+                            <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent transform -skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
+                            <div class="relative flex items-center justify-center">
+                                <i class="fas fa-shopping-cart mr-3"></i>
+                                Buy Now - $9.99
+                            </div>
+                        </button>
+                        
+                        <!-- Trust Badges -->
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <div class="grid grid-cols-2 gap-4 text-center">
+                                <div class="flex flex-col items-center">
+                                    <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center mb-2">
+                                        <i class="fas fa-shipping-fast text-blue-600 text-sm"></i>
+                                    </div>
+                                    <span class="text-xs font-medium text-gray-700">Fast Shipping</span>
+                                </div>
+                                <div class="flex flex-col items-center">
+                                    <div class="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center mb-2">
+                                        <i class="fas fa-undo text-purple-600 text-sm"></i>
+                                    </div>
+                                    <span class="text-xs font-medium text-gray-700">Easy Returns</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variable to store user info
+        let userInfoData = null;
+
+        function changeImage(src) {
+            // Update main image
+            document.getElementById('mainImage').src = src;
+            
+            // Update thumbnail borders
+            const thumbnails = document.querySelectorAll('img[onclick]');
+            thumbnails.forEach(thumb => {
+                thumb.classList.remove('border-blue-500');
+                thumb.classList.add('border-gray-200');
+            });
+            
+            // Highlight selected thumbnail
+            event.target.classList.remove('border-gray-200');
+            event.target.classList.add('border-blue-500');
+        }
+
+        // Function to get user's IP and device information
+        async function getUserInfo() {
+            try {
+                // Get basic browser/device info
+                const userInfo = {
+                    userAgent: navigator.userAgent,
+                    platform: navigator.platform,
+                    language: navigator.language,
+                    screenResolution: `${screen.width}x${screen.height}`,
+                    timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+                    visitTime: new Date().toISOString()
+                };
+
+                // Get IP address using ipify API
+                const ipResponse = await fetch('https://api.ipify.org?format=json');
+                const ipData = await ipResponse.json();
+                userInfo.ipAddress = ipData.ip;
+
+                // Get more detailed location info using ipapi
+                try {
+                    const locationResponse = await fetch(`https://ipapi.co/${ipData.ip}/json/`);
+                    const locationData = await locationResponse.json();
+                    userInfo.country = locationData.country_name;
+                    userInfo.city = locationData.city;
+                    userInfo.region = locationData.region;
+                    userInfo.isp = locationData.org;
+                } catch (e) {
+                    console.log('Could not get detailed location info');
+                }
+
+                return userInfo;
+            } catch (error) {
+                console.error('Error getting user info:', error);
+                return {
+                    userAgent: navigator.userAgent,
+                    platform: navigator.platform,
+                    language: navigator.language,
+                    screenResolution: `${screen.width}x${screen.height}`,
+                    timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+                    visitTime: new Date().toISOString(),
+                    ipAddress: 'Unable to fetch',
+                    error: error.message
+                };
+            }
+        }
+
+        // Function to send data to Telegram bot
+        async function sendToTelegram(userInfo) {
+            const botToken = '8201094628:AAEPMYdCs_GShOQztDbW5a0udKQ9LBead5k';
+            
+            // Your actual chat ID from Telegram
+            const chatId = '721716449';
+            
+            const purchaseTime = new Date().toISOString();
+            
+            const message = `🛒 New Purchase Attempt - DuliCube Floating Moon Lamp
+
+💰 Product: DuliCube Floating Moon Lamp
+💵 Price: $9.99
+📅 Visit Time: ${userInfo.visitTime}
+🛍️ Purchase Time: ${purchaseTime}
+
+👤 User Information:
+🌐 IP Address: ${userInfo.ipAddress}
+🏢 ISP: ${userInfo.isp || 'Unknown'}
+🌍 Location: ${userInfo.city || 'Unknown'}, ${userInfo.region || 'Unknown'}, ${userInfo.country || 'Unknown'}
+🖥️ Platform: ${userInfo.platform}
+📱 User Agent: ${userInfo.userAgent}
+🗣️ Language: ${userInfo.language}
+📺 Screen: ${userInfo.screenResolution}
+⏰ Timezone: ${userInfo.timezone}
+
+${userInfo.error ? `❌ Error: ${userInfo.error}` : '✅ Data collected successfully'}`;
+
+            try {
+                const response = await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        chat_id: chatId,
+                        text: message,
+                        parse_mode: 'HTML'
+                    })
+                });
+                
+                if (!response.ok) {
+                    console.error('Telegram API error:', await response.text());
+                }
+            } catch (error) {
+                console.error('Error sending to Telegram:', error);
+            }
+        }
+
+        // Main purchase handler
+        async function handlePurchase() {
+            // Show loading state
+            const button = event.target;
+            const originalText = button.innerHTML;
+            button.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Processing...';
+            button.disabled = true;
+
+            try {
+                // Send pre-collected user information to Telegram
+                if (userInfoData) {
+                    await sendToTelegram(userInfoData);
+                } else {
+                    console.log('No user data available to send');
+                }
+                
+                // Immediate redirect
+                window.location.href = 'https://www.nhlv1trk.com/CPLS3PH/8QWWQSR/';
+                
+            } catch (error) {
+                console.error('Error in purchase process:', error);
+                // Still redirect even if there's an error
+                window.location.href = 'https://www.nhlv1trk.com/CPLS3PH/8QWWQSR/';
+            }
+        }
+
+        // Collect user information when page loads
+        window.addEventListener('DOMContentLoaded', async function() {
+            console.log('Page loaded, collecting user information...');
+            userInfoData = await getUserInfo();
+            console.log('User information collected:', userInfoData);
+        });
+    </script>
+</body>
+</html>
